@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QuantumFlow - Advanced Features</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Enhanced Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 60px;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 16px 60px;
+            background: rgba(15, 15, 35, 0.98);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 20px;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav a.active {
+            opacity: 1;
+            color: #6366f1;
+        }
+
+        .nav a.active::after {
+            width: 100%;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover {
+            opacity: 1;
+            color: #6366f1;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-login-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+            background: linear-gradient(135deg, #5855eb, #7c3aed);
+        }
+
+        /* Enhanced Background Shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            filter: blur(0.5px);
+            opacity: 0.7;
+        }
+
+        .shape-1 {
+            width: 350px;
+            height: 250px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            top: 15%;
+            left: -10%;
+            border-radius: 60px;
+            animation: float 12s ease-in-out infinite;
+            box-shadow: 0 25px 50px rgba(251, 191, 36, 0.15);
+        }
+
+        .shape-2 {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+            top: 5%;
+            right: -8%;
+            border-radius: 50px;
+            animation: float 15s ease-in-out infinite reverse;
+            box-shadow: 0 25px 50px rgba(139, 92, 246, 0.15);
+        }
+
+        .shape-3 {
+            width: 320px;
+            height: 180px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            top: 60%;
+            left: 5%;
+            border-radius: 45px;
+            animation: float 10s ease-in-out infinite;
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.15);
+        }
+
+        .shape-4 {
+            width: 240px;
+            height: 240px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 50%, #0e7490 100%);
+            bottom: 20%;
+            right: 15%;
+            border-radius: 55px;
+            animation: float 14s ease-in-out infinite reverse;
+            box-shadow: 0 25px 50px rgba(6, 182, 212, 0.15);
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+                opacity: 0.7;
+            }
+            33% { 
+                transform: translateY(-20px) rotate(2deg) scale(1.02); 
+                opacity: 0.9;
+            }
+            66% { 
+                transform: translateY(10px) rotate(-1deg) scale(0.98); 
+                opacity: 0.8;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 140px 60px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 120px;
+            padding: 60px 0;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #9ca3af;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: #6366f1;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 30px 30px 0 0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 30px;
+            background: var(--gradient);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        .feature-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .feature-description {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            color: #e5e7eb;
+            font-size: 1rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .feature-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        /* Feature Color Variants */
+        .feature-card:nth-child(1) {
+            --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --shadow: rgba(99, 102, 241, 0.3);
+        }
+
+        .feature-card:nth-child(2) {
+            --gradient: linear-gradient(135deg, #10b981, #059669);
+            --shadow: rgba(16, 185, 129, 0.3);
+        }
+
+        .feature-card:nth-child(3) {
+            --gradient: linear-gradient(135deg, #f59e0b, #d97706);
+            --shadow: rgba(245, 158, 11, 0.3);
+        }
+
+        .feature-card:nth-child(4) {
+            --gradient: linear-gradient(135deg, #ec4899, #db2777);
+            --shadow: rgba(236, 72, 153, 0.3);
+        }
+
+        .feature-card:nth-child(5) {
+            --gradient: linear-gradient(135deg, #06b6d4, #0891b2);
+            --shadow: rgba(6, 182, 212, 0.3);
+        }
+
+        .feature-card:nth-child(6) {
+            --gradient: linear-gradient(135deg, #f97316, #ea580c);
+            --shadow: rgba(249, 115, 22, 0.3);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 80px 60px;
+            margin: 100px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .stats-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .stats-subtitle {
+            font-size: 1.3rem;
+            color: #9ca3af;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item {
+            padding: 30px 20px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 40px;
+            padding: 80px 60px;
+            margin: 100px 0 60px;
+            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .cta-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .cta-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-btn-primary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-btn-primary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn-secondary {
+            background: white;
+            color: #6366f1;
+            border: 2px solid white;
+        }
+
+        .cta-btn-secondary:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 140px 40px 80px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto 100px;
+            }
+            
+            .stats-section, .cta-section {
+                padding: 60px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px 30px;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .container {
+                padding: 120px 30px 60px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .feature-card {
+                padding: 40px 30px;
+            }
+            
+            .stats-title, .cta-title {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .shape-1, .shape-2, .shape-3, .shape-4 {
+                opacity: 0.4;
+                transform: scale(0.6);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .feature-card {
+                padding: 30px 25px;
+            }
+            
+            .stats-section, .cta-section {
+                padding: 50px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            QuantumFlow
+        </a>
+        <nav class="nav">
+            <a href="features.html" class="active">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#about">About</a>
+            <a href="#blog">Blog</a>
+            <a href="#docs">Docs</a>
+            <a href="#cases">Case studies</a>
+            <a href="login.html" class="header-login-btn">Get started</a>
+        </nav>
+    </header>
+
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-badge">🚀 Next-Generation Technology</div>
+            <h1 class="hero-title">REVOLUTIONARY<br>TELECOM FEATURES</h1>
+            <p class="hero-subtitle">Experience the future of telecommunications with our cutting-edge features designed to transform how you manage networks, verify calls, and optimize performance.</p>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">Advanced Caller Verification</h3>
+                <p class="feature-description">Protect your network with AI-powered caller authentication that stops spam and fraud in real-time.</p>
+                <ul class="feature-list">
+                    <li>Real-time fraud detection</li>
+                    <li>Machine learning algorithms</li>
+                    <li>99.9% accuracy rate</li>
+                    <li>Custom whitelist/blacklist</li>
+                </ul>
+                <a href="#" class="feature-btn">Learn More</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Intelligent Network Analytics</h3>
+                <p class="feature-description">Gain deep insights into your network performance with comprehensive analytics and predictive monitoring.</p>
+                <ul class="feature-list">
+                    <li>Real-time monitoring dashboard</li>
+                    <li>Predictive maintenance alerts</li>
+                    <li>Traffic pattern analysis</li>
+                    <li>Performance optimization</li>
+                </ul>
+                <a href="#" class="feature-btn">Explore Analytics</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Lightning-Fast Deployment</h3>
+                <p class="feature-description">Deploy new features and updates instantly across your entire network infrastructure without downtime.</p>
+                <ul class="feature-list">
+                    <li>Zero-downtime deployment</li>
+                    <li>One-click rollbacks</li>
+                    <li>Automated testing</li>
+                    <li>Progressive rollouts</li>
+                </ul>
+                <a href="#" class="feature-btn">Deploy Now</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3 class="feature-title">Smart Auto-Configuration</h3>
+                <p class="feature-description">Let our AI automatically configure and optimize your network settings for peak performance.</p>
+                <ul class="feature-list">
+                    <li>Intelligent load balancing</li>
+                    <li>Automatic scaling</li>
+                    <li>Resource optimization</li>
+                    <li>Self-healing networks</li>
+                </ul>
+                <a href="#" class="feature-btn">Configure</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">Global Network Management</h3>
+                <p class="feature-description">Manage multiple locations and international networks from a single, unified control panel.</p>
+                <ul class="feature-list">
+                    <li>Multi-region support</li>
+                    <li>Centralized management</li>
+                    <li>Global load balancing</li>
+                    <li>Compliance automation</li>
+                </ul>
+                <a href="#" class="feature-btn">Manage Global</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">Enterprise Security Suite</h3>
+                <p class="feature-description">Comprehensive security framework protecting your infrastructure with military-grade encryption.</p>
+                <ul class="feature-list">
+                    <li>End-to-end encryption</li>
+                    <li>Zero-trust architecture</li>
+                    <li>Threat intelligence</li>
+                    <li>Compliance reporting</li>
+                </ul>
+                <a href="#" class="feature-btn">Secure Network</a>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <h2 class="stats-title">Trusted by Industry Leaders</h2>
+            <p class="stats-subtitle">Join thousands of companies who've revolutionized their telecommunications infrastructure with QuantumFlow</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime Guarantee</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Countries Served</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50M+</div>
+                    <div class="stat-label">Calls Processed Daily</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Enterprise Clients</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title">Ready to Transform Your Network?</h2>
+            <p class="cta-subtitle">Start your journey with QuantumFlow today and experience the future of telecommunications technology</p>
+            <div class="cta-buttons">
+                <a href="login.html" class="cta-btn cta-btn-secondary">Start Free Trial</a>
+                <a href="#demo" class="cta-btn cta-btn-primary">Schedule Demo</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Enhanced scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Add subtle parallax effect to shapes
+        window.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.3 + (index * 0.1);
+                const xMove = (x - 0.5) * speed * 15;
+                const yMove = (y - 0.5) * speed * 15;
+                
+                shape.style.transform = `translate(${xMove}px, ${yMove}px)`;
+            });
+        });
+
+        // Feature card animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

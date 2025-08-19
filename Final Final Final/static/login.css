@@ -1,0 +1,112 @@
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      display: flex;
+      width: 90%;
+      max-width: 1000px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(15px);
+    }
+
+    .left-panel {
+      flex: 1;
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.05), rgba(255,255,255,0.1));
+      padding: 50px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .left-panel h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .left-panel p {
+      font-size: 1.1em;
+      line-height: 1.5;
+    }
+
+    .right-panel {
+      flex: 1;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .right-panel h2 {
+      margin-bottom: 30px;
+      font-size: 2em;
+      text-align: center;
+    }
+
+    .right-panel form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .right-panel input {
+      padding: 14px 18px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1em;
+      outline: none;
+    }
+
+    .right-panel input::placeholder {
+      color: #ccc;
+    }
+
+    .submit-button {
+      margin-top: 20px;
+      padding: 14px;
+      font-size: 1em;
+      background-color: #fff;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .submit-button:hover {
+      background-color: #f1f1f1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .back-link {
+      margin-top: 20px;
+      text-align: center;
+      display: block;
+      color: #ccc;
+      text-decoration: underline;
+      font-size: 0.95em;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: #fff;
+    }
+  

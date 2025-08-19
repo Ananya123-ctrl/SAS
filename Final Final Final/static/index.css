@@ -1,0 +1,293 @@
+
+        /* Global Resets */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevent scrollbars */
+            color: #E0E7FF; /* Light blue-ish white text */
+            line-height: 1.6;
+            perspective: 1000px; /* For 3D transformations */
+        }
+
+        /* Animated Background Slideshow Container */
+        .slideshow-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #0d0a21; /* Fallback/initial background */
+        }
+
+        /* Starfield Effect */
+        .starfield {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Individual Slides */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 2s ease-in-out; /* Slower, smoother transition for images */
+            animation: slideZoomAndFade 20s infinite; /* Adjusted animation for less disappearing act */
+            filter: brightness(0.6) contrast(1.2); /* Slightly dim and contrast images */
+        }
+
+        /* Image Sources - Thematic and high quality */
+        .slide:nth-child(1) {
+            background-image: url('https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            animation-delay: 0s;
+        }
+
+        .slide:nth-child(2) {
+            background-image: url('https://images.pexels.com/photos/3862601/pexels-photo-3862601.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            animation-delay: 5s; /* Increased delay */
+        }
+
+        .slide:nth-child(3) {
+            background-image: url('https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            animation-delay: 10s; /* Increased delay */
+        }
+
+        .slide:nth-child(4) {
+            background-image: url('https://images.pexels.com/photos/5711756/pexels-photo-5711756.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            animation-delay: 15s; /* Increased delay */
+        }
+
+        @keyframes slideZoomAndFade {
+            0%, 100% { opacity: 0; transform: scale(1); } /* Start/end faded out, normal scale */
+            10% { opacity: 0.7; transform: scale(1.02); } /* Fade in and slight zoom */
+            20% { opacity: 0.8; transform: scale(1.04); } /* Hold and zoom a bit more */
+            25% { opacity: 0.7; transform: scale(1.06); } /* Start fading out slowly, continue zoom */
+            30% { opacity: 0; transform: scale(1.08); } /* Fully faded out */
+        }
+
+
+        /* Content Overlay */
+        .content {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10; /* Ensure content is above background */
+            padding-top: 10vh;
+            padding-bottom: 10vh;
+        }
+
+        /* Main content card for 3D tilt */
+        .content-card {
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out; /* Smooth tilt transition */
+            background-color: rgba(255, 255, 255, 0.08); /* Glass effect */
+            backdrop-filter: blur(20px); /* Stronger blur */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* More prominent border */
+            border-radius: 25px;
+            padding: 40px 50px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), /* Deeper shadow */
+                        0 0 30px rgba(0, 255, 255, 0.3); /* Stronger cyan glow */
+            transform: scale(0.9) translateY(50px);
+            opacity: 0;
+            animation: fadeInScaleUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards 1.2s; /* Animate card in */
+        }
+
+        /* Header Animations */
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 5.5em;
+            font-weight: 700;
+            letter-spacing: 3px; /* Slightly more letter spacing */
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInSlideUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards 0.5s;
+            background: linear-gradient(45deg, #00FFFF, #FF00FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0,255,255,0.7), 0 0 25px rgba(255,0,255,0.7); /* Vibrant glow */
+        }
+
+        .header p {
+            font-size: 1.6em; /* Slightly larger paragraph */
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInSlideUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards 0.8s;
+            color: #BDD4E7;
+            text-shadow: 0 0 8px rgba(0,0,0,0.6); /* Text shadow for general content */
+        }
+
+        @keyframes fadeInSlideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScaleUp {
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Card Content */
+        .card-content-text { /* Renamed p to a class for specific targeting */
+            font-size: 1.2em; /* Larger card paragraph */
+            margin-bottom: 30px;
+            color: #BDD4E7;
+            text-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        /* Login Button */
+        .login-button {
+    padding: 20px 90px;
+    font-size: 1.6em;
+    font-weight: 700;
+    background: linear-gradient(45deg, #00FFFF, #FF00FF);
+    color: #0d0a21;
+    border: none;
+    border-radius: 35px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 8px 20px rgba(0, 255, 255, 0.5);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    margin-top: 30px;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;               /* Flexbox to center text */
+    align-items: center;        /* Vertically center */
+    justify-content: center;    /* Horizontally center */
+}
+
+.login-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #FF00FF, #00FFFF);
+    z-index: 0; /* Push below text */
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: inherit;
+}
+
+.login-button:hover {
+    color: #0d0a21;
+    box-shadow: 0 12px 30px rgba(0, 255, 255, 0.8);
+    transform: translateY(-5px) scale(1.03);
+}
+
+.login-button:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+
+        .login-button:hover {
+            color: #0d0a21;
+            box-shadow: 0 12px 30px rgba(0, 255, 255, 0.8); /* Even stronger glow on hover */
+            transform: translateY(-5px) scale(1.03); /* Lift and scale more */
+        }
+
+        .login-button:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 4.5em;
+            }
+            .header p {
+                font-size: 1.4em;
+            }
+            .content-card {
+                padding: 30px 40px;
+            }
+            .login-button {
+                padding: 16px 40px; /* Adjusted padding for smaller screens */
+                font-size: 1.2em; /* Adjusted font size for smaller screens */
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 3.5em;
+                letter-spacing: 1px;
+            }
+            .header p {
+                font-size: 1.2em;
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+            .content-card {
+                padding: 20px 25px;
+                border-radius: 20px;
+            }
+            .login-button {
+                padding: 18px 50px; /* Adjusted padding for smaller screens */
+                font-size: 1.2em; /* Adjusted font size for smaller screens */
+                min-width: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2.5em;
+                letter-spacing: 0.5px;
+                margin-bottom: 15px;
+            }
+            .header p {
+                font-size: 1em;
+            }
+            .content {
+                padding: 10px;
+            }
+            .content-card {
+                padding: 15px 20px;
+            }
+            .login-button {
+                padding: 14px 40px; /* Further adjusted padding for very small screens */
+                font-size: 1.2em; /* Further adjusted font size for very small screens */
+            }
+        }

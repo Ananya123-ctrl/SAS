@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QuantumFlow - About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Enhanced Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 60px;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 16px 60px;
+            background: rgba(15, 15, 35, 0.98);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 20px;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover {
+            opacity: 1;
+            color: #6366f1;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav a.active {
+            opacity: 1;
+            color: #6366f1;
+        }
+
+        .nav a.active::after {
+            width: 100%;
+        }
+
+        .header-login-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+            background: linear-gradient(135deg, #5855eb, #7c3aed);
+        }
+
+        /* Enhanced Background Shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            filter: blur(0.5px);
+            opacity: 0.8;
+        }
+
+        .shape-1 {
+            width: 350px;
+            height: 250px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+            top: 15%;
+            left: -10%;
+            border-radius: 60px;
+            animation: float 12s ease-in-out infinite;
+            box-shadow: 0 25px 50px rgba(139, 92, 246, 0.2);
+        }
+
+        .shape-2 {
+            width: 280px;
+            height: 180px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            top: 5%;
+            right: 5%;
+            border-radius: 45px;
+            animation: float 10s ease-in-out infinite reverse;
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.2);
+        }
+
+        .shape-3 {
+            width: 320px;
+            height: 200px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 50%, #0e7490 100%);
+            top: 60%;
+            left: 8%;
+            border-radius: 50px;
+            animation: float 14s ease-in-out infinite;
+            box-shadow: 0 25px 50px rgba(6, 182, 212, 0.2);
+        }
+
+        .shape-4 {
+            width: 250px;
+            height: 160px;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+            bottom: 20%;
+            right: 12%;
+            border-radius: 40px;
+            animation: float 11s ease-in-out infinite reverse;
+            box-shadow: 0 25px 50px rgba(249, 115, 22, 0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+                opacity: 0.8;
+            }
+            33% { 
+                transform: translateY(-20px) rotate(2deg) scale(1.05); 
+                opacity: 1;
+            }
+            66% { 
+                transform: translateY(15px) rotate(-1deg) scale(0.95); 
+                opacity: 0.9;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 140px 0 80px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 120px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 32px;
+            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+            100% { text-shadow: 0 0 40px rgba(99, 102, 241, 0.6); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Story Section */
+        .story-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(25px);
+            border-radius: 40px;
+            padding: 80px 70px;
+            color: #1a1a1a;
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 100px;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .story-section:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #0f0f23;
+            text-align: center;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .story-text p {
+            margin-bottom: 24px;
+        }
+
+        .story-visual {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .story-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.1) 75%);
+            background-size: 30px 30px;
+            animation: slidePattern 15s linear infinite;
+        }
+
+        .story-icon {
+            font-size: 120px;
+            opacity: 0.9;
+            animation: pulse 4s ease-in-out infinite;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes slidePattern {
+            0% { transform: translateX(-30px) translateY(-30px); }
+            100% { transform: translateX(0px) translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg); 
+                opacity: 0.9; 
+            }
+            50% { 
+                transform: scale(1.1) rotate(3deg); 
+                opacity: 1; 
+            }
+        }
+
+        /* Team Section */
+        .team-section {
+            margin-bottom: 100px;
+        }
+
+        .team-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .team-member {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            color: #1a1a1a;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.8s;
+        }
+
+        .team-member:hover::before {
+            left: 100%;
+        }
+
+        .team-member:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-avatar.avatar-1 {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+
+        .member-avatar.avatar-2 {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .member-avatar.avatar-3 {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .member-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f0f23;
+        }
+
+        .member-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #6366f1;
+            margin-bottom: 8px;
+        }
+
+        .member-college {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .member-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        /* Values Section */
+        .values-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 80px 70px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 100px;
+        }
+
+        .values-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .value-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .value-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .value-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .value-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 40px;
+            }
+            
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+            }
+            
+            .story-section, .values-section {
+                padding: 60px 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px 30px;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 30px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section-title, .team-title, .values-title {
+                font-size: 2.5rem;
+            }
+            
+            .story-section, .values-section {
+                padding: 50px 40px;
+            }
+            
+            .team-member {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 16px 20px;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .main-content {
+                padding: 120px 0 60px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title, .team-title, .values-title {
+                font-size: 2rem;
+            }
+            
+            .story-section, .values-section {
+                padding: 40px 30px;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            QuantumFlow
+        </a>
+        <nav class="nav">
+            <a href="features.html">Features</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="about.html" class="active">About</a>
+            <a href="#blog">Blog</a>
+            <a href="#docs">Docs</a>
+            <a href="#cases">Case studies</a>
+            <a href="login.html" class="header-login-btn">Get started</a>
+        </nav>
+    </header>
+
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">OUR STORY</h1>
+                <p class="hero-subtitle">
+                    Born from innovation, driven by passion. We're revolutionizing telecommunications 
+                    infrastructure to create a seamlessly connected world.
+                </p>
+            </section>
+
+            <!-- Story Section -->
+            <section class="story-section">
+                <h2 class="section-title">The QuantumFlow Journey</h2>
+                <div class="story-content">
+                    <div class="story-text">
+                        <p>
+                            In 2024, three visionary students from across India came together with a shared mission: 
+                            to transform how telecommunications networks operate in the digital age. What started as 
+                            a college project has evolved into QuantumFlow - a cutting-edge platform that's reshaping 
+                            the telecom industry.
+                        </p>
+                        <p>
+                            We recognized that traditional telecom infrastructure was struggling to keep pace with 
+                            modern demands. Network management was complex, caller verification was unreliable, and 
+                            businesses were spending countless hours on infrastructure instead of growth. That's when 
+                            we knew we had to act.
+                        </p>
+                        <p>
+                            QuantumFlow represents our commitment to simplifying complexity, enhancing security, and 
+                            empowering telecommunications providers worldwide with tools that just work - seamlessly, 
+                            reliably, and intelligently.
+                        </p>
+                    </div>
+                    <div class="story-visual">
+                        <div class="story-icon">🚀</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section class="team-section">
+                <h2 class="team-title">MEET THE MINDS</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar avatar-1">👨‍💻</div>
+                        <h3 class="member-name">Subhobroto Sasmal</h3>
+                        <p class="member-title">Co-Founder & Lead Architect</p>
+                        <p class="member-college">Heritage Institute of Technology • 4th Year</p>
+                        <p class="member-description">
+                            Subhobroto is the technical visionary behind QuantumFlow's core architecture. 
+                            With expertise in distributed systems and network protocols, he ensures our 
+                            platform scales seamlessly across global telecommunications infrastructure.
+                        </p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar avatar-2">👩‍💻</div>
+                        <h3 class="member-name">Ananya Bisoi</h3>
+                        <p class="member-title">Co-Founder & Security Lead</p>
+                        <p class="member-college">KIIT University • 4th Year</p>
+                        <p class="member-description">
+                            Ananya specializes in cybersecurity and caller verification systems. Her innovative 
+                            approach to identity authentication has made QuantumFlow one of the most secure 
+                            telecom platforms in the industry.
+                        </p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar avatar-3">👨‍💻</div>
+                        <h3 class="member-name">Sreyosh Majumder</h3>
+                        <p class="member-title">Co-Founder & Innovation Director</p>
+                        <p class="member-college">VIT University • 2nd Year</p>
+                        <p class="member-description">
+                            Despite being the youngest team member, Sreyosh brings fresh perspectives and 
+                            cutting-edge AI integration to QuantumFlow. His work on predictive network 
+                            management is transforming how telecoms operate.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Values Section -->
+            <section class="values-section">
+                <h2 class="values-title">Our Core Values</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <span class="value-icon">⚡</span>
+                        <h3 class="value-name">Innovation First</h3>
+                        <p class="value-description">
+                            We push boundaries and challenge conventions to create solutions that 
+                            don't just meet today's needs, but anticipate tomorrow's challenges.
+                        </p>
+                    </div>
+
+                    <div class="value-item">
+                        <span class="value-icon">🔒</span>
+                        <h3 class="value-name">Security by Design</h3>
+                        <p class="value-description">
+                            Every feature, every integration, every line of code is built with 
+                            security as a fundamental principle, not an afterthought.
+                        </p>
+                    </div>
+
+                    <div class="value-item">
+                        <span class="value-icon">🌐</span>
+                        <h3 class="value-name">Global Impact</h3>
+                        <p class="value-description">
+                            We're building technology that connects people across borders, 
+                            cultures, and continents, fostering global communication.
+                        </p>
+                    </div>
+
+                    <div class="value-item">
+                        <span class="value-icon">🎯</span>
+                        <h3 class="value-name">Simplicity</h3>
+                        <p class="value-description">
+                            Complex problems deserve elegant solutions. We make advanced 
+                            telecommunications accessible to everyone.
+                        </p>
+                    </div>
+
+                    <div class="value-item">
+                        <span class="value-icon">🚀</span>
+                        <h3 class="value-name">Continuous Growth</h3>
+                        <p class="value-description">
+                            We're committed to constant learning, improvement, and evolution 
+                            in everything we do.
+                        </p>
+                    </div>
+
+                    <div class="value-item">
+                        <span class="value-icon">🤝</span>
+                        <h3 class="value-name">Customer Success</h3>
+                        <p class="value-description">
+                            Your success is our success. We're partners in your telecommunications 
+                            journey, not just service providers.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Enhanced scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Add subtle parallax effect to shapes
+        window.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.3 + (index * 0.1);
+                const xMove = (x - 0.5) * speed * 15;
+                const yMove = (y - 0.5) * speed * 15;
+                
+                shape.style.transform = `translate(${xMove}px, ${yMove}px)`;
+            });
+        });
+
+        // Smooth scroll animations for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe team members for staggered animation
+        document.querySelectorAll('.team-member, .value-item').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

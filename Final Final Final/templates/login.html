@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Login | Caller ID Portal</title>
+  <style>
+    /* [Original styles preserved] */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f0f;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-shape { position: absolute; border-radius: 50px; animation: float 20s ease-in-out infinite; }
+    .shape-1 { width: 200px; height: 150px; background: linear-gradient(135deg, #60a5fa, #3b82f6); top: 10%; left: 15%; border-radius: 50px 20px 50px 20px; animation-delay: 0s; }
+    .shape-2 { width: 180px; height: 120px; background: linear-gradient(135deg, #34d399, #10b981); top: 20%; right: 10%; border-radius: 30px 60px 30px 60px; animation-delay: -5s; }
+    .shape-3 { width: 250px; height: 200px; background: linear-gradient(135deg, #fbbf24, #f59e0b); bottom: 20%; left: 10%; border-radius: 40px 80px 40px 80px; animation-delay: -10s; }
+    .shape-4 { width: 160px; height: 140px; background: linear-gradient(135deg, #f472b6, #ec4899); bottom: 30%; right: -5%; border-radius: 70px 20px 70px 20px; animation-delay: -15s; }
+    .shape-5 { width: 120px; height: 180px; background: linear-gradient(135deg, #a78bfa, #8b5cf6); top: 50%; left: 5%; border-radius: 60px 30px 60px 30px; animation-delay: -7s; }
+    .shape-6 { width: 140px; height: 100px; background: linear-gradient(135deg, #fb7185, #f43f5e); top: 60%; right: 15%; border-radius: 50px 25px 50px 25px; animation-delay: -12s; }
+    .shape-7 { width: 100px; height: 100px; background: linear-gradient(135deg, #06b6d4, #0891b2); top: 30%; left: 50%; border-radius: 50%; animation-delay: -3s; }
+    .shape-8 { width: 80px; height: 120px; background: linear-gradient(135deg, #84cc16, #65a30d); bottom: 10%; right: 40%; border-radius: 40px 10px 40px 10px; animation-delay: -8s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-20px) rotate(90deg); }
+      50% { transform: translateY(-10px) rotate(180deg); }
+      75% { transform: translateY(-30px) rotate(270deg); }
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 32px;
+      padding: 60px 50px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 10;
+      animation: containerEntry 1s ease-out;
+    }
+
+    @keyframes containerEntry {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .logo { text-align: center; margin-bottom: 40px; }
+    .logo-icon {
+      width: 80px; height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: white;
+      font-weight: bold;
+      animation: logoSpin 3s ease-in-out infinite;
+    }
+
+    @keyframes logoSpin {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(5deg); }
+    }
+
+    .title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1f2937;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+
+    .form-group { margin-bottom: 24px; }
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #374151;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      font-size: 1rem;
+      background: #f9fafb;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .continue-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(102, 126, 234, 0.4);
+    }
+
+    .back-link {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .alert {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 16px 24px;
+      background: rgba(220, 38, 38, 0.95);
+      color: white;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.3);
+      z-index: 1000;
+    }
+
+    .alert.success {
+      background: rgba(34, 197, 94, 0.95);
+      box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Background shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+  <div class="bg-shape shape-4"></div>
+  <div class="bg-shape shape-5"></div>
+  <div class="bg-shape shape-6"></div>
+  <div class="bg-shape shape-7"></div>
+  <div class="bg-shape shape-8"></div>
+
+  <a href="index.html" class="back-link">← Back to Home</a>
+
+  <div class="login-container">
+    <!-- Flash message block (Flask) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ 'success' if category == 'success' else '' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="logo">
+      <div class="logo-icon">📞</div>
+      <h1 class="title">SIGN IN TO CALLER ID PORTAL</h1>
+      <p class="subtitle">Welcome back! Please sign in to continue</p>
+    </div>
+
+    <form method="POST" action="/login.html">
+      <div class="form-group">
+        <label class="form-label" for="userid">User ID</label>
+        <input type="text" id="userid" name="userid" class="form-input" placeholder="Enter your user ID" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required />
+      </div>
+
+      <button type="submit" class="continue-btn">Continue</button>
+    </form>
+  </div>
+  <script>
+    showAlert('✅ Login successful! Redirecting...', 'success');
+    </script>
+</body>
+</html>
